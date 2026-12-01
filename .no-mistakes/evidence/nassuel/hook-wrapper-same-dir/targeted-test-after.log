@@ -1,0 +1,10 @@
+ok - a Cursor --trailer commit object has no AI co-author and keeps the captain identity
+ok - the Command Code trailer a worker writes into its own message is stripped
+ok - a human Co-authored-by trailer survives next to a stripped Cursor trailer
+ok - a human co-author at a vendor domain survives; only the exact bot address is stripped
+not ok - a hook manager in the pane would resolve ~/AppData/Local/Temp/fm-git-strip-ai-trailers.phnn7X/hooks-manager, not the strip dir /tmp/fm-git-strip-ai-trailers.phnn7X/hooks-manager
+
+real	0m13.250s
+user	0m3.749s
+sys	0m4.507s
+exit=1

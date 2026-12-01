@@ -1,0 +1,77 @@
+# strip script: {run-worktree}/bin/fm-git-strip-ai-trailers.sh
+# git: /ucrt64/bin/git (git version 2.56.1.windows.1); uname: MINGW64_NT-10.0-26300
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+# installed hooks dir (pwd -P): /tmp/fm-repro-after.ZYgjHr/fleet-hooks
+# same dir, native spelling:    ~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks
+# pane env-file: export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/tmp/fm-repro-after.ZYgjHr/fleet-hooks' GIT_CONFIG_COUNT=1
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 1: reported repro: repository's own .git/hooks/pre-commit
+git commit exit=0
+-- hook record repo-default-pre-commit.record:
+   ran=repo-default-pre-commit
+   GIT_CONFIG_COUNT=0
+   GIT_CONFIG_KEY_0=core.hooksPath
+   GIT_CONFIG_VALUE_0=~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks
+   git-path-hooks=.git/hooks
+-- HEAD subject: fix: case 1
+-- Cursor trailer: stripped
+RESULT case 1: PASS
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 2: repository hooksPath names a name-prefix sibling dir, native C:/ spelling (repository core.hooksPath=~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks2)
+git commit exit=0
+-- hook record sibling-pre-commit.record:
+   ran=sibling-pre-commit
+   GIT_CONFIG_COUNT=0
+   GIT_CONFIG_KEY_0=core.hooksPath
+   GIT_CONFIG_VALUE_0=~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks
+   git-path-hooks=~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks2
+-- HEAD subject: fix: case 2
+-- Cursor trailer: stripped
+RESULT case 2: PASS
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 3: repository hooksPath names a name-prefix sibling dir, POSIX spelling (repository core.hooksPath=/tmp/fm-repro-after.ZYgjHr/fleet-hooks2)
+git commit exit=0
+-- hook record sibling-pre-commit.record:
+   ran=sibling-pre-commit
+   GIT_CONFIG_COUNT=0
+   GIT_CONFIG_KEY_0=core.hooksPath
+   GIT_CONFIG_VALUE_0=~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks
+   git-path-hooks=~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks2
+-- HEAD subject: fix: case 3
+-- Cursor trailer: stripped
+RESULT case 3: PASS
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 4: repository hooksPath is relative .githooks (repository core.hooksPath=.githooks)
+git commit exit=0
+-- hook record relative-pre-commit.record:
+   ran=relative-pre-commit
+   GIT_CONFIG_COUNT=0
+   GIT_CONFIG_KEY_0=core.hooksPath
+   GIT_CONFIG_VALUE_0=~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks
+   git-path-hooks=.githooks
+-- HEAD subject: fix: case 4
+-- Cursor trailer: stripped
+RESULT case 4: PASS
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 5: repository hooksPath names the fleet dir itself, native C:/ spelling (repository core.hooksPath=~/AppData/Local/Temp/fm-repro-after.ZYgjHr/fleet-hooks)
+git commit exit=0
+-- no repository hook ran
+-- HEAD subject: fix: case 5
+-- Cursor trailer: stripped
+RESULT case 5: PASS
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 6: repository hooksPath names the fleet dir itself, POSIX spelling (repository core.hooksPath=/tmp/fm-repro-after.ZYgjHr/fleet-hooks)
+git commit exit=0
+-- no repository hook ran
+-- HEAD subject: fix: case 6
+-- Cursor trailer: stripped
+RESULT case 6: PASS
+
+# lab removed: yes
+exit=0

@@ -1,0 +1,5 @@
+## base commit test file against base script
+Terminated                 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=$hooks "$@"
+exit=124
+fatal: Unable to read current working directory: No such file or directory
+fm-git-strip-ai-trailers: cannot resolve this repository's hooks directory; refusing to skip its pre-commit hook

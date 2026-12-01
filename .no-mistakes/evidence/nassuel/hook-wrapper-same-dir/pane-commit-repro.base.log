@@ -1,0 +1,57 @@
+# strip script: /c/Users/valer/AppData/Local/Temp/fm-strip-scratch.gOIcEL/fm-git-strip-ai-trailers.base.sh
+# git: /ucrt64/bin/git (git version 2.56.1.windows.1); uname: MINGW64_NT-10.0-26300
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+# installed hooks dir (pwd -P): /tmp/fm-repro-before.jNgwn1/fleet-hooks
+# same dir, native spelling:    ~/AppData/Local/Temp/fm-repro-before.jNgwn1/fleet-hooks
+# pane env-file: export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/tmp/fm-repro-before.jNgwn1/fleet-hooks' GIT_CONFIG_COUNT=1
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 1: reported repro: repository's own .git/hooks/pre-commit
+git commit exit=124 (20s bound hit: wrapper re-ran itself)
+-- no repository hook ran
+-- HEAD subject: seed
+-- Cursor trailer: stripped
+RESULT case 1: FAIL
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 2: repository hooksPath names a name-prefix sibling dir, native C:/ spelling (repository core.hooksPath=~/AppData/Local/Temp/fm-repro-before.jNgwn1/fleet-hooks2)
+git commit exit=124 (20s bound hit: wrapper re-ran itself)
+-- no repository hook ran
+-- HEAD subject: seed
+-- Cursor trailer: stripped
+RESULT case 2: FAIL
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 3: repository hooksPath names a name-prefix sibling dir, POSIX spelling (repository core.hooksPath=/tmp/fm-repro-before.jNgwn1/fleet-hooks2)
+git commit exit=124 (20s bound hit: wrapper re-ran itself)
+-- no repository hook ran
+-- HEAD subject: seed
+-- Cursor trailer: stripped
+RESULT case 3: FAIL
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 4: repository hooksPath is relative .githooks (repository core.hooksPath=.githooks)
+git commit exit=124 (20s bound hit: wrapper re-ran itself)
+-- no repository hook ran
+-- HEAD subject: seed
+-- Cursor trailer: stripped
+RESULT case 4: FAIL
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 5: repository hooksPath names the fleet dir itself, native C:/ spelling (repository core.hooksPath=~/AppData/Local/Temp/fm-repro-before.jNgwn1/fleet-hooks)
+git commit exit=124 (20s bound hit: wrapper re-ran itself)
+-- no repository hook ran
+-- HEAD subject: seed
+-- Cursor trailer: stripped
+RESULT case 5: FAIL
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+== case 6: repository hooksPath names the fleet dir itself, POSIX spelling (repository core.hooksPath=/tmp/fm-repro-before.jNgwn1/fleet-hooks)
+git commit exit=124 (20s bound hit: wrapper re-ran itself)
+-- no repository hook ran
+-- HEAD subject: seed
+-- Cursor trailer: stripped
+RESULT case 6: FAIL
+
+# lab removed: yes
+exit=0

@@ -1,0 +1,8 @@
+## recorded-string test against base script
+ok - an entry with the recorded string is recognised even when the directory no longer exists
+# selected new tests passed
+exit=0
+## recorded-string test against fix script
+ok - an entry with the recorded string is recognised even when the directory no longer exists
+# selected new tests passed
+exit=0
