@@ -1,0 +1,10 @@
+== host: MINGW64_NT-10.0-26300 | ps: /usr/bin/ps | commit: d32a7ffa
+== _start from a process that is NOT its group leader (same group as this shell)
+   this shell pid=160905; real ps -p $$:
+           PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+        160905  159139  160905      18536  ?         197609 08:44:45 /usr/bin/bash
+   exit=1 output: error: runner does not lead its process group
+== _start whose recorded group is not its own pid
+   exit=1 output: error: runner process group was not isolated
+== isolated leader with an unregistered source (group proof passes, then refuses unknown source)
+   exit=1 output: error: source is not registered: board-unregistered

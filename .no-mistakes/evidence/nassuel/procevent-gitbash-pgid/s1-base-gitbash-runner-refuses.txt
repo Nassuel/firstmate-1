@@ -1,0 +1,14 @@
+== host: MINGW64_NT-10.0-26300 | ps: /usr/bin/ps
+== real 'ps -o pgid= -p $$' on this host:
+ps: unknown option -- o
+Try `ps --help' for more information.
+   (exit 1)
+== [base] register lavish source board-base
+registered: board-base (lavish)
+   register exit=0
+== [base] ensure-listening board-base (detached isolated runner, the watcher/arm path)
+error: listener is not running: board-base
+   ensure-listening exit=1
+   NO claim file: listener did not start
+== [base] start board-base (foreground public start)
+   start exit=1 output: error: cannot inspect runner process group

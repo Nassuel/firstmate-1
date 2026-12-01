@@ -1,0 +1,14 @@
+== host: MINGW64_NT-10.0-26300 | ps: /usr/bin/ps | commit: d32a7ffa
+registered: board-listen (lavish)
+== ensure-listening board-listen (detached isolated runner, the watcher/arm path)
+   ensure-listening exit=0
+   claim present: runner leader pid=157682
+   real Git Bash 'ps -p 157682' (PID PPID PGID ...):
+           PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+        157682       1  157682      75240  ?         197609 08:44:22 /usr/bin/bash
+== source fires: touch trigger
+   wake published to .wake-queue:
+     1796143468	1	check	procevent:board-listen:1	check: procevent lavish board-listen 1
+== list
+     SOURCE                       ADAPTER      OWNER      PENDING
+     board-listen                 lavish       live       1

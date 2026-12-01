@@ -1,0 +1,12 @@
+== host: MINGW64_NT-10.0-26300 | target=d32a7ffa base=8bfcc883
+registered: board-ab (lavish)
+   [target] ensure-listening exit=0
+   runner leader pid=163722
+== [base 8bfcc883] retire board-ab  (old runner_group_signal asks 'ps -o pgid=')
+error: cannot confirm runner identity; source remains registered: board-ab
+   base retire exit=1
+   runner alive: yes | registration present: yes
+== [target d32a7ffa] retire board-ab
+retired: board-ab
+   target retire exit=0
+   runner alive: no | registration present: no

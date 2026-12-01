@@ -1,0 +1,3 @@
+not ok - MINGW64_NT-10.0-26300 leader: the runner did not prove the group it leads (unexpected: 'process group')
+--- output ---
+error: cannot inspect runner process group

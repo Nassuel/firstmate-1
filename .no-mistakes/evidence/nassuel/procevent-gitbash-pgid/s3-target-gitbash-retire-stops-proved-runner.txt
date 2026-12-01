@@ -1,0 +1,10 @@
+== host: MINGW64_NT-10.0-26300 | ps: /usr/bin/ps | commit: d32a7ffa
+registered: board-retire (lavish)
+   ensure-listening exit=0
+   runner leader pid=159588 alive=yes
+== retire board-retire (stop proves group via real ps, then signals group)
+retired: board-retire
+   retire exit=0
+   runner leader alive after retire: no
+   registration present after retire: no
+   group members left: 0
