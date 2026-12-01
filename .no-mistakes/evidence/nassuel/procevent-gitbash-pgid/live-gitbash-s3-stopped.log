@@ -1,0 +1,8 @@
+### S3 retry: runner leader=1493799
+group stopped with claim lock free: 1 (attempt 1)
+$ ps -p 1493799
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+S 1493799 1493794 1493799      23456  ?         197609 00:44:16 /usr/bin/bash
+$ fm-procevent.sh retire live-stopped -> exit 0: retired: live-stopped
+runner leader alive after retire: no; registration: absent
+S3 RESULT: PASS

@@ -1,0 +1,10 @@
+# skip Darwin process-group cases: no BSD /usr/bin/stat on this host
+ok - a runner proves its process group through its platform's ps and refuses any group it cannot prove
+ok - stopping a runner signals only a process group its platform's ps proves it leads
+
+all procevent tests passed
+
+real	0m46.909s
+user	0m22.498s
+sys	0m25.033s
+exit=0

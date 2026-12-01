@@ -1,0 +1,29 @@
+### [base 8bfcc883] host
+uname -s: MINGW64_NT-10.0-26300
+$ ps -o pgid= -p $$
+ps: unknown option -- o
+Try `ps --help' for more information.
+(exit 1)
+tree: /c/Users/valer/AppData/Local/Temp/fm-base.fuXyRw
+
+### [base 8bfcc883] S1 board listener starts: register + start a source on real Git Bash
+no claim within 10s; start output:
+error: cannot inspect runner process group
+S1 RESULT: FAIL (runner never claimed its source)
+
+### [base 8bfcc883] S2 retire proves the runner group with real ps and stops it
+error: cannot inspect runner process group
+S2 RESULT: FAIL (no runner to retire)
+
+### [base 8bfcc883] S3 adversarial: retire a SIGSTOPped runner group (ps row opens with status S)
+error: cannot inspect runner process group
+S3 RESULT: FAIL (no runner)
+
+### [base 8bfcc883] S4 adversarial: runner exec'd by a process that does NOT lead its group
+exit 1: error: cannot inspect runner process group
+S4 RESULT: FAIL
+
+### [base 8bfcc883] S5 control: runner exec'd by a real session leader (POSIX::setsid) proves its group
+exit 1: error: cannot inspect runner process group
+S5 RESULT: FAIL (group proof refused a real leader)
+### [base 8bfcc883] done

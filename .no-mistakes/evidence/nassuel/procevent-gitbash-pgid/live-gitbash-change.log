@@ -1,0 +1,44 @@
+### [change d32a7ffa] host
+uname -s: MINGW64_NT-10.0-26300
+$ ps -o pgid= -p $$
+ps: unknown option -- o
+Try `ps --help' for more information.
+(exit 1)
+tree: /c/Users/valer/.no-mistakes/worktrees/300498e985bf/01M8RBNT0F0EYF2TW4FZPADQ5C
+
+### [change d32a7ffa] S1 board listener starts: register + start a source on real Git Bash
+claimed: runner leader pid=1498047
+$ ps -p 1498047   (real Git Bash table; PGID column must equal PID)
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+  1498047 1498041 1498047      38340  ?         197609 00:44:57 /usr/bin/bash
+SOURCE                       ADAPTER      OWNER      PENDING
+live-board                   lavish       live       0
+wake published after source completed:
+1796114704	1	check	procevent:live-board:1	check: procevent lavish live-board 1
+S1 RESULT: PASS
+
+### [change d32a7ffa] S2 retire proves the runner group with real ps and stops it
+claimed: runner leader pid=1499861
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+  1499861 1499859 1499861      64108  ?         197609 00:45:07 /usr/bin/bash
+$ fm-procevent.sh retire live-retire -> exit 0: retired: live-retire
+runner leader alive after retire: no; registration: absent
+S2 RESULT: PASS
+
+### [change d32a7ffa] S3 adversarial: retire a SIGSTOPped runner group (ps row opens with status S)
+claimed: runner leader pid=1500677
+$ ps -p 1500677  (after kill -STOP of the group)
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+S 1500677 1500674 1500677      55404  ?         197609 00:45:14 /usr/bin/bash
+$ fm-procevent.sh retire live-stopped -> exit 0: retired: live-stopped
+runner leader alive after retire: no; registration: absent
+S3 RESULT: PASS
+
+### [change d32a7ffa] S4 adversarial: runner exec'd by a process that does NOT lead its group
+exit 1: error: runner does not lead its process group
+S4 RESULT: PASS
+
+### [change d32a7ffa] S5 control: runner exec'd by a real session leader (POSIX::setsid) proves its group
+exit 1: error: source is not registered: never-registered
+S5 RESULT: PASS (group proved; runner continued to its registration check)
+### [change d32a7ffa] done
