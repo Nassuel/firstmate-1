@@ -1,0 +1,20 @@
+== S1 [base 8bfcc883] fleet pane: git commit in a repo with its own .git/hooks/pre-commit
+    installed hooks dir (as install records it): /c/Users/valer/AppData/Local/Temp/fm-strip-live.FoYbkR/s1-hooks
+    same dir in native git's spelling:           ~/AppData/Local/Temp/fm-strip-live.FoYbkR/s1-hooks
+    env-file line sourced into the pane:         export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/c/Users/valer/AppData/Local/Temp/fm-strip-live.FoYbkR/s1-hooks' GIT_CONFIG_COUNT=1
+    git commit exit=124 elapsed=20s (bound 20s; 124/137 = timed out)
+    (reaped leftover looping hook processes over 1 round(s))
+    repository pre-commit record: <none: repository hook never ran>
+    commits in repo: 1
+== S2 [base 8bfcc883] repository core.hooksPath names the installed dir (orig = ours check)
+    installed hooks dir (as install records it): /c/Users/valer/AppData/Local/Temp/fm-strip-live.FoYbkR/s2-hooks
+    same dir in native git's spelling:           ~/AppData/Local/Temp/fm-strip-live.FoYbkR/s2-hooks
+    env-file line sourced into the pane:         export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/c/Users/valer/AppData/Local/Temp/fm-strip-live.FoYbkR/s2-hooks' GIT_CONFIG_COUNT=1
+  -- repository core.hooksPath=~/AppData/Local/Temp/fm-strip-live.FoYbkR/s2-hooks (git resolves it to: ~/AppData/Local/Temp/fm-strip-live.FoYbkR/s2-hooks)
+    git commit exit=124 elapsed=20s (bound 20s; 124/137 = timed out)
+    (reaped leftover looping hook processes over 1 round(s))
+    .git/hooks/pre-commit (outside the configured dir) ran? no
+  -- repository core.hooksPath=/c/Users/valer/AppData/Local/Temp/fm-strip-live.FoYbkR/s2-hooks (git resolves it to: ~/AppData/Local/Temp/fm-strip-live.FoYbkR/s2-hooks)
+    git commit exit=124 elapsed=20s (bound 20s; 124/137 = timed out)
+    (reaped leftover looping hook processes over 1 round(s))
+    .git/hooks/pre-commit (outside the configured dir) ran? no

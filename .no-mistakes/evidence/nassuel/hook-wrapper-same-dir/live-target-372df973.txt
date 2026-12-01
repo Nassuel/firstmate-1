@@ -1,0 +1,53 @@
+== S1 [target 372df973] fleet pane: git commit in a repo with its own .git/hooks/pre-commit
+    installed hooks dir (as install records it): /tmp/fm-strip-live.t4CSK6/s1-hooks
+    same dir in native git's spelling:           ~/AppData/Local/Temp/fm-strip-live.t4CSK6/s1-hooks
+    env-file line sourced into the pane:         export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/tmp/fm-strip-live.t4CSK6/s1-hooks' GIT_CONFIG_COUNT=1
+    git commit exit=0 elapsed=1s (bound 20s; 124/137 = timed out)
+    repository pre-commit record: ran pre-commit hooksPath-seen-by-repo-hook=[] GIT_CONFIG_COUNT=[0]
+    HEAD message:
+      | fix: s1 commit under the fleet wrappers
+      | 
+    commits in repo: 2
+== S2 [target 372df973] repository core.hooksPath names the installed dir (orig = ours check)
+    installed hooks dir (as install records it): /tmp/fm-strip-live.t4CSK6/s2-hooks
+    same dir in native git's spelling:           ~/AppData/Local/Temp/fm-strip-live.t4CSK6/s2-hooks
+    env-file line sourced into the pane:         export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/tmp/fm-strip-live.t4CSK6/s2-hooks' GIT_CONFIG_COUNT=1
+  -- repository core.hooksPath=~/AppData/Local/Temp/fm-strip-live.t4CSK6/s2-hooks (git resolves it to: ~/AppData/Local/Temp/fm-strip-live.t4CSK6/s2-hooks)
+    git commit exit=0 elapsed=1s (bound 20s; 124/137 = timed out)
+    .git/hooks/pre-commit (outside the configured dir) ran? no
+    HEAD message:
+      | fix: s2 config spelling ~/AppData/Local/Temp/fm-strip-live.t4CSK6/s2-hooks
+      | 
+  -- repository core.hooksPath=/tmp/fm-strip-live.t4CSK6/s2-hooks (git resolves it to: ~/AppData/Local/Temp/fm-strip-live.t4CSK6/s2-hooks)
+    git commit exit=0 elapsed=1s (bound 20s; 124/137 = timed out)
+    .git/hooks/pre-commit (outside the configured dir) ran? no
+    HEAD message:
+      | fix: s2 config spelling /tmp/fm-strip-live.t4CSK6/s2-hooks
+      | 
+== S3 [target 372df973] adversarial: hooks the repository owns elsewhere must still run
+    installed hooks dir (as install records it): /tmp/fm-strip-live.t4CSK6/s3-hooks
+    same dir in native git's spelling:           ~/AppData/Local/Temp/fm-strip-live.t4CSK6/s3-hooks
+    env-file line sourced into the pane:         export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/tmp/fm-strip-live.t4CSK6/s3-hooks' GIT_CONFIG_COUNT=1
+    other repository-owned hooks dir: /tmp/fm-strip-live.t4CSK6/s3-hooks-other (native: ~/AppData/Local/Temp/fm-strip-live.t4CSK6/s3-hooks-other); a sibling whose name extends ours
+  -- a) repository core.hooksPath = native C:/ spelling of the OTHER dir
+    git commit exit=0 elapsed=1s (bound 20s; 124/137 = timed out)
+    other dir hook record: ran pre-commit hooksPath-seen-by-repo-hook=[~/AppData/Local/Temp/fm-strip-live.t4CSK6/s3-hooks-other] GIT_CONFIG_COUNT=[0]
+    HEAD message:
+      | fix: s3a repository hooks elsewhere
+      | 
+  -- b) git push: repository-owned pre-push in the OTHER dir still runs
+    git push exit=0; pre-push record: ran pre-push hooksPath-seen-by-repo-hook=[~/AppData/Local/Temp/fm-strip-live.t4CSK6/s3-hooks-other] GIT_CONFIG_COUNT=[0]
+  -- c) pane env carries an inherited core.hooksPath entry for the OTHER dir before ours
+    pane env: export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/tmp/fm-strip-live.t4CSK6/s3-hooks-other' export GIT_CONFIG_KEY_1=core.hooksPath GIT_CONFIG_VALUE_1='/tmp/fm-strip-live.t4CSK6/s3-hooks' GIT_CONFIG_COUNT=2 
+    git commit exit=0 elapsed=1s (bound 20s; 124/137 = timed out)
+    other dir hook record: ran pre-commit hooksPath-seen-by-repo-hook=[~/AppData/Local/Temp/fm-strip-live.t4CSK6/s3-hooks-other] GIT_CONFIG_COUNT=[1]
+    default .git/hooks ran instead? no
+    HEAD message:
+      | fix: s3c inherited other hooksPath entry
+      | 
+== S4 [target 372df973] equal-string spelling: the hook receives exactly the recorded string
+    installed hooks dir (as install records it): /tmp/fm-strip-live.t4CSK6/s4-hooks
+    same dir in native git's spelling:           ~/AppData/Local/Temp/fm-strip-live.t4CSK6/s4-hooks
+    env-file line sourced into the pane:         export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/tmp/fm-strip-live.t4CSK6/s4-hooks' GIT_CONFIG_COUNT=1
+    invoking the installed pre-commit wrapper the way git does, from the worktree, with GIT_CONFIG_VALUE_0=/tmp/fm-strip-live.t4CSK6/s4-hooks (the recorded string, no C:/ conversion)
+    wrapper exit=0; repository pre-commit record: ran pre-commit hooksPath-seen-by-repo-hook=[] GIT_CONFIG_COUNT=[0]

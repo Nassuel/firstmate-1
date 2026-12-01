@@ -1,0 +1,4 @@
+ok - the wrapper recognises its own directory by its recorded string and by another spelling
+ok - an entry with the recorded string is recognised even when the directory no longer exists
+ok - hooksPath entries naming another or no directory are kept, and that repository hook still runs
+# three new tests passed

@@ -1,0 +1,8 @@
+== S1 [base 8bfcc883, /tmp/ spelling] fleet pane: git commit in a repo with its own .git/hooks/pre-commit
+    installed hooks dir (as install records it): /tmp/fm-strip-live.Uv64FM/s1-hooks
+    same dir in native git's spelling:           ~/AppData/Local/Temp/fm-strip-live.Uv64FM/s1-hooks
+    env-file line sourced into the pane:         export GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='/tmp/fm-strip-live.Uv64FM/s1-hooks' GIT_CONFIG_COUNT=1
+    git commit exit=124 elapsed=21s (bound 20s; 124/137 = timed out)
+    (reaped leftover looping hook processes over 1 round(s))
+    repository pre-commit record: <none: repository hook never ran>
+    commits in repo: 1

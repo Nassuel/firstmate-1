@@ -1,0 +1,1 @@
+not ok - the wrapper ran itself again when the pane names its directory as /c/Users/valer/AppData/Local/Temp/fm-git-strip-ai-trailers.BCB0Dv/hooks-same-dir-spelling
