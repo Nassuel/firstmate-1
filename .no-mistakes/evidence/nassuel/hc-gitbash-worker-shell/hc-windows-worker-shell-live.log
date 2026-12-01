@@ -1,0 +1,6 @@
+host: MINGW64_NT-10.0-26300 | hc: hc 0.1.22 | git: git version 2.56.1.windows.1
+fm-hc-lab: could not start lab core for 'fm-hclab-winshell-484356-32621'
+FAIL - provision
+hc safety guard: refusing - no lab directory /tmp/fm-hc-lab-197609/fm-hclab-winshell-484356-32621; 'fm-hclab-winshell-484356-32621' is not this helper's session
+lab teardown: FAILED
+driver exit: 1 (failures: 1)

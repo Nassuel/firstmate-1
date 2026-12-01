@@ -1,0 +1,28 @@
+host MINGW64_NT-10.0-26300; expected cwd ~/AppData/Local/Temp/tmp.BVdIfbD94I/work
+=== S1 HEAD adapter on Windows ===
+create_task rc=0 address=t1
+hc get: {"argv":["C:\\Program Files\\Git\\usr\\bin\\bash.exe","-l"],"cwd":"~/AppData/Local/Temp/tmp.BVdIfbD94I/work","agent":null}
+--- screen ---
+valer@Valera UCRT64 ~/AppData/Local/Temp/tmp.BVdIfbD94I/work
+$ [[ -n $BASH_VERSION ]] && printf 'IS-BASH:%s:%s\n' "${BASH_VERSINFO[0]}" "$(cygpath -m "$PWD")"
+IS-BASH:5:~/AppData/Local/Temp/tmp.BVdIfbD94I/work
+valer@Valera UCRT64 ~/AppData/Local/Temp/tmp.BVdIfbD94I/work
+$
+=== S2 BASE 8bfcc8832d002f6d864d0ecd1454b2ee41f96808 adapter ===
+create_task rc=0 address=t2
+hc get: {"argv":["~\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe","-NoExit","-Command","$global:__hc_prompt = $function:prompt; function global:prompt { $p = & $global:__hc_prompt; $l = $ExecutionContext.SessionState.Path.CurrentLocation; if ($l.Provider.Name -eq 'FileSystem') { try { [Environment]::CurrentDirectory = $l.ProviderPath } catch {} }; $p }"],"cwd":"~/AppData/Local/Temp/tmp.BVdIfbD94I/work","agent":null}
+--- screen ---
+ParserError:
+Line |
+   1 |  [[ -n $BASH_VERSION ]] && printf 'IS-BASH:%s:%s\n' "${BASH_VERSINFO[0 …
+     |   ~
+     | Missing type name after '['.
+PS ~\AppData\Local\Temp\tmp.BVdIfbD94I\work>
+=== S3 cygpath fails (adversarial) ===
+terminals before: 2
+error: cannot resolve Git Bash for fm-nocyg: 'cygpath -w /usr/bin/bash' gave no path
+create_task rc=1 address=
+terminals after: 2
+=== S4 stub uname=Linux ===
+create_task rc=0 address=t3
+hc get: {"argv":["~\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe","-NoExit","-Command","$global:__hc_prompt = $function:prompt; function global:prompt { $p = & $global:__hc_prompt; $l = $ExecutionContext.SessionState.Path.CurrentLocation; if ($l.Provider.Name -eq 'FileSystem') { try { [Environment]::CurrentDirectory = $l.ProviderPath } catch {} }; $p }"],"cwd":"~/AppData/Local/Temp/tmp.BVdIfbD94I/work","agent":null}
