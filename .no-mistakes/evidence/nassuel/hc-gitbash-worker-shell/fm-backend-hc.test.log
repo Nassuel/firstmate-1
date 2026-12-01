@@ -1,0 +1,22 @@
+1..18
+ok - hc: spawn-capable, detects only on the Herdr app signals, with its tool set
+ok - hc: the bootstrap tool check resolves hc exactly as the adapter does
+ok - hc: create_task starts an independent labeled terminal and refuses a duplicate
+ok - hc: create_task starts Git Bash on native-Windows bash and the default shell elsewhere
+ok - hc: create_task refuses when Git Bash cannot be resolved on Windows
+ok - hc: fm-control interrupt delivers the harness's interrupt key
+ok - hc: another task's, another home's, or an unlabeled terminal gets no input and no close
+ok - hc: an empty session never falls through to the ambient core
+ok - hc: an inherited HC_SOCKET never overrides the session pin
+ok - hc: agent_state maps foreground, finished, not_found and core errors onto the shared vocabulary
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+tests/fm-backend-hc.test.sh: line 312: pgrep: command not found
+not ok - a shell wrapper running a harness child is alive (expected 'dead', got 'alive')

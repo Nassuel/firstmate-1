@@ -1,0 +1,71 @@
+host: MINGW64_NT-10.0-26300  hc: hc 0.1.22  git-bash: C:\Program Files\Git\usr\bin\bash.exe
+lab session: fm-hclab-wsh-143346-1452
+{"core":{"id":"2efc484186b1635c4ebdecc2a8b7b15d","name":"valera"},"finished":0,"holder":null,"holders":[],"installed_by":null,"keeps_running_after_logout":null,"live":0,"logout_linger_user":null,"pid":16972,"uptime_ms":88,"version":"0.1.22"}
+{"pid":16972,"session":null,"socket":null}
+project dir: /tmp/fm-hcwsh.08dNeG/proj (~\AppData\Local\Temp\fm-hcwsh.08dNeG\proj)
+PASS: container_ensure resolved the lab session
+
+== BEFORE (base 8bfcc883): create_task via /c/Users/valer/AppData/Local/Temp/fm-hcbase.ojMxZK/bin ==
+terminal: fm-hclab-wsh-143346-1452:t1
+{
+  "argv": [
+    "~\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe",
+    "-NoExit",
+    "-Command",
+    "$global:__hc_prompt = $function:prompt; function global:prompt { $p = & $global:__hc_prompt; $l = $ExecutionContext.SessionState.Path.CurrentLocation; if ($l.Provider.Name -eq 'FileSystem') { try { [Environment]::CurrentDirectory = $l.ProviderPath } catch {} }; $p }"
+  ],
+  "cwd": "~/AppData/Local/Temp/fm-hcwsh.08dNeG/proj",
+  "agent": null,
+  "foreground": {
+    "name": "pwsh.exe",
+    "cwd": "~\\AppData\\Local\\Temp\\fm-hcwsh.08dNeG\\proj"
+  }
+}
+--- capture (BEFORE (base 8bfcc883), last 40 lines) ---
+PS ~\AppData\Local\Temp\fm-hcwsh.08dNeG\proj> echo "PROBE bash=${BASH_VERSION:-none} pwd=$PWD"
+PROBE bash= pwd=~\AppData\Local\Temp\fm-hcwsh.08dNeG\proj
+PS ~\AppData\Local\Temp\fm-hcwsh.08dNeG\proj>
+--- end capture ---
+observed: base adapter's default shell did NOT evaluate the bash probe (argv ["~\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe","-NoExit","-Command","$global:__hc_prompt = $function:prompt; function global:prompt { $p = & $global:__hc_prompt; $l = $ExecutionContext.SessionState.Path.CurrentLocation; if ($l.Provider.Name -eq 'FileSystem') { try { [Environment]::CurrentDirectory = $l.ProviderPath } catch {} }; $p }"])
+
+== AFTER (head): create_task via /c/Users/valer/.no-mistakes/worktrees/300498e985bf/01M8S7CCF9W4C9HQFDQFA481SN/bin ==
+terminal: fm-hclab-wsh-143346-1452:t2
+{
+  "argv": [
+    "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+    "-l"
+  ],
+  "cwd": "~/AppData/Local/Temp/fm-hcwsh.08dNeG/proj",
+  "agent": null,
+  "foreground": {
+    "name": "bash.exe",
+    "cwd": "~\\AppData\\Local\\Temp\\fm-hcwsh.08dNeG\\proj"
+  }
+}
+--- capture (AFTER (head), last 40 lines) ---
+valer@Valera UCRT64 ~/AppData/Local/Temp/fm-hcwsh.08dNeG/proj
+$ echo "PROBE bash=${BASH_VERSION:-none} pwd=$PWD"
+PROBE bash=5.3.15(2)-release pwd=~/AppData/Local/Temp/fm-hcwsh.08dNeG/proj
+valer@Valera UCRT64 ~/AppData/Local/Temp/fm-hcwsh.08dNeG/proj
+$
+--- end capture ---
+PASS: hc started Git Bash as a login shell: argv ["C:\\Program Files\\Git\\usr\\bin\\bash.exe","-l"]
+hc cwd: ~/AppData/Local/Temp/fm-hcwsh.08dNeG/proj
+FAIL: the typed bash probe did not print 'PROBE bash=<ver> pwd=/tmp/fm-hcwsh.08dNeG/proj'
+
+== AFTER: fm-spawn waits for the worker cwd to move (cd sub) ==
+current_path before: ~\AppData\Local\Temp\fm-hcwsh.08dNeG\proj
+PASS: current_path followed the bash cd: ~\AppData\Local\Temp\fm-hcwsh.08dNeG\proj\sub
+PASS: worker terminal closed
+
+== ADVERSARIAL: Git Bash path unresolvable (cygpath shadowed to fail) ==
+exit=1 stderr: error: cannot resolve Git Bash for fm-wsh2: 'cygpath -w /usr/bin/bash' gave no path
+lab terminals before=2 after=2
+PASS: unresolved Git Bash refuses before hc starts any terminal
+
+== summary ==
+FAILURES=1
+
+== teardown ==
+{"stopped":true}
+lab core stopped

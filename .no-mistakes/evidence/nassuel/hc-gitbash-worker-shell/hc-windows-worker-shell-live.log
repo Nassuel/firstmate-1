@@ -1,6 +1,71 @@
-host: MINGW64_NT-10.0-26300 | hc: hc 0.1.22 | git: git version 2.56.1.windows.1
-fm-hc-lab: could not start lab core for 'fm-hclab-winshell-484356-32621'
-FAIL - provision
-hc safety guard: refusing - no lab directory /tmp/fm-hc-lab-197609/fm-hclab-winshell-484356-32621; 'fm-hclab-winshell-484356-32621' is not this helper's session
-lab teardown: FAILED
-driver exit: 1 (failures: 1)
+host: MINGW64_NT-10.0-26300  hc: hc 0.1.22  git-bash: C:\Program Files\Git\usr\bin\bash.exe
+lab session: fm-hclab-wsh-147678-26290
+{"core":{"id":"f88e76c71a901689503b2489ffcd7406","name":"valera"},"finished":0,"holder":null,"holders":[],"installed_by":null,"keeps_running_after_logout":null,"live":0,"logout_linger_user":null,"pid":89324,"uptime_ms":5,"version":"0.1.22"}
+{"pid":89324,"session":null,"socket":null}
+project dir: /tmp/fm-hcwsh.DXaLdb/proj (~\AppData\Local\Temp\fm-hcwsh.DXaLdb\proj)
+PASS: container_ensure resolved the lab session
+
+== BEFORE (base 8bfcc883): create_task via /c/Users/valer/AppData/Local/Temp/fm-hcbase.ojMxZK/bin ==
+terminal: fm-hclab-wsh-147678-26290:t1
+{
+  "argv": [
+    "~\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe",
+    "-NoExit",
+    "-Command",
+    "$global:__hc_prompt = $function:prompt; function global:prompt { $p = & $global:__hc_prompt; $l = $ExecutionContext.SessionState.Path.CurrentLocation; if ($l.Provider.Name -eq 'FileSystem') { try { [Environment]::CurrentDirectory = $l.ProviderPath } catch {} }; $p }"
+  ],
+  "cwd": "~/AppData/Local/Temp/fm-hcwsh.DXaLdb/proj",
+  "agent": null,
+  "foreground": {
+    "name": "pwsh.exe",
+    "cwd": "~\\AppData\\Local\\Temp\\fm-hcwsh.DXaLdb\\proj"
+  }
+}
+--- capture (BEFORE (base 8bfcc883), last 40 lines) ---
+PS ~\AppData\Local\Temp\fm-hcwsh.DXaLdb\proj> echo "PROBE bash=${BASH_VERSION:-none} pwd=$PWD"
+PROBE bash= pwd=~\AppData\Local\Temp\fm-hcwsh.DXaLdb\proj
+PS ~\AppData\Local\Temp\fm-hcwsh.DXaLdb\proj>
+--- end capture ---
+observed: base adapter's default shell did NOT evaluate the bash probe (argv ["~\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe","-NoExit","-Command","$global:__hc_prompt = $function:prompt; function global:prompt { $p = & $global:__hc_prompt; $l = $ExecutionContext.SessionState.Path.CurrentLocation; if ($l.Provider.Name -eq 'FileSystem') { try { [Environment]::CurrentDirectory = $l.ProviderPath } catch {} }; $p }"])
+
+== AFTER (head): create_task via /c/Users/valer/.no-mistakes/worktrees/300498e985bf/01M8S7CCF9W4C9HQFDQFA481SN/bin ==
+terminal: fm-hclab-wsh-147678-26290:t2
+{
+  "argv": [
+    "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+    "-l"
+  ],
+  "cwd": "~/AppData/Local/Temp/fm-hcwsh.DXaLdb/proj",
+  "agent": null,
+  "foreground": {
+    "name": "bash.exe",
+    "cwd": "~\\AppData\\Local\\Temp\\fm-hcwsh.DXaLdb\\proj"
+  }
+}
+--- capture (AFTER (head), last 40 lines) ---
+valer@Valera UCRT64 ~/AppData/Local/Temp/fm-hcwsh.DXaLdb/proj
+$ echo "PROBE bash=${BASH_VERSION:-none} pwd=$PWD"
+PROBE bash=5.3.15(2)-release pwd=~/AppData/Local/Temp/fm-hcwsh.DXaLdb/proj
+valer@Valera UCRT64 ~/AppData/Local/Temp/fm-hcwsh.DXaLdb/proj
+$
+--- end capture ---
+PASS: hc started Git Bash as a login shell: argv ["C:\\Program Files\\Git\\usr\\bin\\bash.exe","-l"]
+hc cwd: ~/AppData/Local/Temp/fm-hcwsh.DXaLdb/proj
+PASS: the typed bash line ran in bash, in the project directory (~/AppData/Local/Temp/fm-hcwsh.DXaLdb/proj)
+
+== AFTER: fm-spawn waits for the worker cwd to move (cd sub) ==
+current_path before: ~\AppData\Local\Temp\fm-hcwsh.DXaLdb\proj
+PASS: current_path followed the bash cd: ~\AppData\Local\Temp\fm-hcwsh.DXaLdb\proj\sub
+PASS: worker terminal closed
+
+== ADVERSARIAL: Git Bash path unresolvable (cygpath shadowed to fail) ==
+exit=1 stderr: error: cannot resolve Git Bash for fm-wsh2: 'cygpath -w /usr/bin/bash' gave no path
+lab terminals before=2 after=2
+PASS: unresolved Git Bash refuses before hc starts any terminal
+
+== summary ==
+FAILURES=0
+
+== teardown ==
+{"stopped":true}
+lab core stopped
